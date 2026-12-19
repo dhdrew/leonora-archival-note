@@ -837,6 +837,43 @@
   details.appendix summary .sum-hint { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
   .appendix-inner { padding: 18px 20px; }
 
+  .gen-plates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 18px 0 20px;
+  }
+  .gen-plate {
+    margin: 0;
+    background: var(--sheet);
+    border: 1px solid var(--rule-strong);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+  }
+  .gen-plate .plate-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .gen-plate img {
+    width: 100%;
+    display: block;
+    cursor: zoom-in;
+  }
+  .gen-plate img.plate-cover {
+    aspect-ratio: 2.01 / 1;
+    object-fit: cover;
+  }
+  .gen-plate figcaption {
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+  @media (max-width: 780px) { .gen-plates { grid-template-columns: 1fr; } }
+
   .why-box {
     background: var(--sheet);
     border: 1px solid var(--rule-strong);
@@ -1633,6 +1670,22 @@
     </div>
 
     <div class="wide">
+      <div class="gen-plates">
+        <figure class="gen-plate">
+          <div class="plate-frame">
+            <img class="plate-cover" src="dossier_assets/historical/lyne_ny_1731.jpg" alt="James Lyne's Plan of the City of New York (1728–1731 Bradford Map), Lower Manhattan and East River Harbor" onclick="openLb('dossier_assets/historical/lyne_ny_1731.jpg', 'Plan of the City of New York (James Lyne / William Bradford, 1728–1731)', 'Lower Manhattan and the East River docks during the era of Samuel Bayard and grandsons Stephen &amp; Nicholas Bayard II (19th-c. Hayward facsimile of the 1731 plan, Metropolitan Museum of Art CC0).', 'https://commons.wikimedia.org/wiki/File:A_Plan_of_the_City_of_New_York_from_an_Actual_Survey_Made_by_James_Lyne,_1728_MET_DP210604.jpg')">
+          </div>
+          <figcaption data-i18n="gen_img1_cap"></figcaption>
+        </figure>
+        <figure class="gen-plate">
+          <div class="plate-frame">
+            <img src="dossier_assets/historical/lyne_sugar_house_detail.jpg" alt="Legend detail from the 1731 Lyne-Bradford Plan showing item 6: Byards Sugar House directly below 5: City Hall" onclick="openLb('dossier_assets/historical/lyne_sugar_house_detail.jpg', 'Bradford Map Legend Detail: “6 · Byards Sugar House”', 'Directly below “5 · City Hall,” item 6 indexes Nicholas Bayard II’s Wall Street sugar refinery (opened 1730 — 23 years after Mayor Nicholas Bayard I died). Metropolitan Museum of Art CC0.', 'https://commons.wikimedia.org/wiki/File:A_Plan_of_the_City_of_New_York_from_an_Actual_Survey_Made_by_James_Lyne,_1728_MET_DP210604.jpg')">
+            <div class="ink-box wax" style="left:48.5%; top:43.2%; width:26.5%; height:7.4%;" aria-label="Highlight on 6 Byards Sugar House"><span style="position:absolute; top:50%; left:calc(100% + 6px); transform:translateY(-50%); background:#B82E20; color:#fff; font-family:var(--mono); font-size:10px; font-weight:600; padding:2px 6px; border-radius:2px; white-space:nowrap; box-shadow:0 1px 4px rgba(0,0,0,0.28);">← #6 (1730)</span></div>
+          </div>
+          <figcaption data-i18n="gen_img2_cap"></figcaption>
+        </figure>
+      </div>
+
       <div style="overflow-x:auto;">
         <table class="clean-table">
           <thead>
