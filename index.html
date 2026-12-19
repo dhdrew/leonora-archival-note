@@ -641,6 +641,136 @@
   }
   .two-up .ink-exhibit { margin: 0; }
 
+  /* Side-by-Side Ownership Comparison */
+  #ownership { scroll-margin-top: 66px; }
+  .own-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0 28px;
+    align-items: stretch;
+  }
+  .own-card {
+    background: var(--sheet);
+    border: 1px solid var(--rule-strong);
+    border-top: 3.5px solid var(--blue);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .own-card.wax { border-top-color: var(--wax); }
+  .own-kicker {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .own-card.wax .own-kicker { color: var(--wax); }
+  .own-card h4 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  .own-card p.own-lead {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin: 0 0 12px;
+    line-height: 1.5;
+  }
+  .share-ledger { margin: 4px 0 12px; }
+  .share-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 1.35fr) minmax(70px, 1fr) 114px;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13.5px;
+  }
+  .share-row:last-child { border-bottom: none; }
+  .share-row .owner-nm { color: var(--ink); line-height: 1.25; }
+  .share-row .owner-loc { display: block; font-size: 11.5px; color: var(--ink-3); }
+  .share-bar-track {
+    height: 9px;
+    background: var(--recess);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .share-bar-fill { height: 100%; background: var(--blue); }
+  .share-bar-fill.disputed {
+    background: repeating-linear-gradient(-45deg, var(--blue), var(--blue) 4px, var(--wax) 4px, var(--wax) 8px);
+  }
+  .share-val {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .own-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-bd);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--blue);
+    margin: 8px 0 10px;
+  }
+  .own-list {
+    margin: 0 0 12px;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.52;
+  }
+  .own-list li { margin-bottom: 10px; }
+  .own-list li:last-child { margin-bottom: 0; }
+  .own-foot {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.45;
+    margin: 10px 0 12px;
+  }
+  .own-caveat {
+    background: var(--ochre-bg);
+    border: 1px solid var(--ochre-bd);
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.45;
+    margin: 12px 0;
+  }
+  .own-plate {
+    margin: 0 0 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 6px;
+  }
+  .own-plate img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--rule);
+    cursor: zoom-in;
+  }
+  .own-plate figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+  .own-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+
   /* Signatures & Alibi */
   .sig-compare-box {
     background: var(--sheet);
@@ -707,6 +837,18 @@
   details.appendix summary .sum-hint { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
   .appendix-inner { padding: 18px 20px; }
 
+  .why-box {
+    background: var(--sheet);
+    border: 1px solid var(--rule-strong);
+    border-left: 4px solid var(--ink);
+    padding: 22px 24px;
+    margin: 28px 0 8px;
+    scroll-margin-top: 66px;
+  }
+  .why-box h3 { margin: 0 0 10px; font-size: 22px; }
+  .why-box p { font-size: 15.2px; color: var(--ink-2); margin: 0 0 12px; line-height: 1.62; }
+  .why-box p:last-child { margin-bottom: 0; }
+
   .colophon {
     background: var(--sheet);
     border: 1px solid var(--rule-strong);
@@ -747,7 +889,7 @@
     .nav-right { width: 100%; justify-content: space-between; }
   }
   @media (max-width: 900px) {
-    .acts-grid, .cast-grid, .two-up, .glossary-banner, .glossary-grid, .method-grid, .cascade-steps, .sig-lens-grid, .route-legend {
+    .acts-grid, .cast-grid, .two-up, .own-grid, .glossary-banner, .glossary-grid, .method-grid, .cascade-steps, .sig-lens-grid, .route-legend {
       grid-template-columns: 1fr;
     }
     .alibi-cols { grid-template-columns: 1fr; }
@@ -768,6 +910,8 @@
     .ink-head, .decoder-wrap { padding: 14px; }
     .ink-stage-wrap { padding: 8px; }
     .btn, .lb-btn, .lang-btn { min-height: 36px; }
+    .share-row { grid-template-columns: 1fr auto; gap: 4px 8px; }
+    .share-bar-track { grid-column: 1 / -1; order: 3; }
   }
   @media print {
     .topbar, .ink-actions, .swipe-hint, .col-actions { display: none !important; }
@@ -1299,8 +1443,102 @@
       </article>
     </div>
 
-    <div class="prose">
+    <div class="prose" id="ownership">
       <h3 data-i18n="trade_h3"></h3>
+      <p data-i18n="own_intro"></p>
+    </div>
+
+    <div class="wide">
+      <div class="own-grid">
+        <!-- LEFT PANEL: SHIP 1 (JOFFROUW LEONORA) 16/16 OWNERSHIP LEDGER -->
+        <div class="own-card">
+          <div class="own-kicker" data-i18n="own1_k"></div>
+          <h4 data-i18n="own1_h"></h4>
+          <figure class="own-plate">
+            <img src="dossier_assets/historical/vroom_pinasschip_1628.jpg" alt="Hendrick Cornelisz Vroom, Dutch pinasschip under sail (1628)" onclick="openLb('dossier_assets/historical/vroom_pinasschip_1628.jpg', 'Hendrick Cornelisz Vroom, Dutch Pinasschip Under Sail (1628)', 'Representative 17th-century Dutch pinnace (pinasschip) — the fast, shallow-draft vessel class built at Muiden for Balthazar Stuyvesant’s syndicate.', 'https://commons.wikimedia.org/wiki/File:Hendrik_Cornelisz._Vroom_-_Nederlands_pinasschip_onder_zeil_nabij_een_kasteel,_1628.jpg')">
+            <figcaption data-i18n="own1_img_cap"></figcaption>
+          </figure>
+          <p class="own-lead" data-i18n="own1_p"></p>
+
+          <div class="share-ledger">
+            <div class="share-row">
+              <span class="owner-nm"><strong>Jacob Venturin</strong><span class="owner-loc">Amsterdam · boekhouder</span></span>
+              <div class="share-bar-track"><div class="share-bar-fill" style="width:100%"></div></div>
+              <span class="share-val">4/16 · 2,118 gl.</span>
+            </div>
+            <div class="share-row">
+              <span class="owner-nm"><strong>Balthazar L. Stuyvesant</strong><span class="owner-loc">New York / Curaçao</span></span>
+              <div class="share-bar-track"><div class="share-bar-fill" style="width:50%"></div></div>
+              <span class="share-val">2/16 · 1,059 gl.</span>
+            </div>
+            <div class="share-row">
+              <span class="owner-nm"><strong>Nicolaes Beijaert</strong><span class="owner-loc">Leiden / New York († Jul 1668)</span></span>
+              <div class="share-bar-track"><div class="share-bar-fill" style="width:50%"></div></div>
+              <span class="share-val">2/16 · 1,059 gl.</span>
+            </div>
+            <div class="share-row">
+              <span class="owner-nm"><strong>Henrico Mathias</strong><span class="owner-loc">Amsterdam</span></span>
+              <div class="share-bar-track"><div class="share-bar-fill" style="width:50%"></div></div>
+              <span class="share-val">2/16 · 1,059 gl.</span>
+            </div>
+            <div class="share-row">
+              <span class="owner-nm"><strong>Cornelis Steenwijck</strong><span class="owner-loc">New York (via G. van Hoornbeeck)</span></span>
+              <div class="share-bar-track"><div class="share-bar-fill disputed" style="width:50%"></div></div>
+              <span class="share-val">2/16 → 1/16*</span>
+            </div>
+            <div class="share-row">
+              <span class="owner-nm"><strong>Jan Doncker</strong><span class="owner-loc">St. Kitts (via G. Hamel)</span></span>
+              <div class="share-bar-track"><div class="share-bar-fill" style="width:50%"></div></div>
+              <span class="share-val">2/16 · 1,059 gl.</span>
+            </div>
+            <div class="share-row">
+              <span class="owner-nm"><strong>Pieter Becx</strong><span class="owner-loc">Amsterdam / Curaçao</span></span>
+              <div class="share-bar-track"><div class="share-bar-fill" style="width:25%"></div></div>
+              <span class="share-val">1/16 · 529 gl.</span>
+            </div>
+            <div class="share-row">
+              <span class="owner-nm"><strong>Jonathan Levy</strong><span class="owner-loc">Amsterdam</span></span>
+              <div class="share-bar-track"><div class="share-bar-fill" style="width:25%"></div></div>
+              <span class="share-val">1/16 · 529 gl.</span>
+            </div>
+          </div>
+
+          <div class="own-total">
+            <span>TOTAL: 16 / 16 SHARES (8 OWNERS)</span>
+            <span>8,470 GUILDERS</span>
+          </div>
+
+          <p class="own-foot" data-i18n="own1_foot"></p>
+          <div class="own-actions">
+            <button class="btn" onclick="openLb('dossier_assets/ex01_ams2226_938.jpg', 'AMS 5075/2226, sc.938 (28 April 1668)', 'Founding 16/16 ownership charter of Joffrouw Leonora (73 × 18 × 9 ft Muiden pinnace, Skipper Cornelis Jacobsz) before Notary Adriaen Lock.', 'https://archief.amsterdam/inventarissen/scans/5075/95.2.52/start/930/limit/10/highlight/8')" data-i18n="own1_btn_zoom"></button>
+            <a class="btn" href="https://archief.amsterdam/inventarissen/scans/5075/95.2.52/start/930/limit/10/highlight/8" target="_blank" rel="noopener" data-i18n="own1_btn_arch"></a>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: SHIP 2 (DE LEONORA #11781) ACTUAL OWNERS & WIC FINANCING -->
+        <div class="own-card wax">
+          <div class="own-kicker" data-i18n="own2_k"></div>
+          <h4 data-i18n="own2_h"></h4>
+          <figure class="own-plate">
+            <img src="dossier_assets/historical/west_indisch_huis_dapper.jpg" alt="Het West Indisch Huys in Amsterdam after Olfert Dapper (1663)" onclick="openLb('dossier_assets/historical/west_indisch_huis_dapper.jpg', 'Het West Indisch Huys, Amsterdam (after Olfert Dapper, 1663)', 'The Dutch West India Company’s 1647–1674 Amsterdam headquarters on the IJ, where Matthijs ten Broeck and Capt. Verschure appeared before the board.', 'https://commons.wikimedia.org/wiki/File:Tekening_van_het_West-Indisch_Huis_aan_de_IJkant_naar_een_gravure_in_Dapper_-_Amsterdam_-_20011345_-_RCE.jpg')">
+            <figcaption data-i18n="own2_img_cap"></figcaption>
+          </figure>
+          <ul class="own-list">
+            <li data-i18n="own2_li1"></li>
+            <li data-i18n="own2_li2"></li>
+            <li data-i18n="own2_li3"></li>
+          </ul>
+          <div class="own-caveat" data-i18n="own2_caveat"></div>
+          <div class="own-actions">
+            <button class="btn" onclick="openLb('dossier_assets/ex13_ams3107_24.jpg', 'AMS 5075/3107, sc.24 (15 January 1670)', 'Matthijs ten Broeck testifying before Notary Hendrick Rosa as co-owner (Mede reeder) of de Leonora on its 1667 Curaçao voyage.', 'https://archief.amsterdam/inventarissen/scans/5075/134.1.11/start/20/limit/10/highlight/4')" data-i18n="own2_btn_zoom1"></button>
+            <button class="btn" onclick="openLb('dossier_assets/ex14_owic15_103.jpg', 'OWIC 15, sc.103 (October 1668)', 'WIC Amsterdam Chamber minutes recording Matthijs ten Broeck collecting pieces of eight on behalf of the co-owners (Reeders) of de Leonora.', 'https://www.nationaalarchief.nl/onderzoeken/archief/1.05.01.01/invnr/15/file/NL-HaNA_1.05.01.01_15_0103')" data-i18n="own2_btn_zoom2"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3 data-i18n="trade_sub"></h3>
       <p data-i18n="trade_p1"></p>
       <p data-i18n="trade_p2"></p>
     </div>
@@ -1388,6 +1626,42 @@
         </div>
       </div>
     </div>
+
+    <div class="prose" id="generations" style="margin-top:28px; scroll-margin-top:66px;">
+      <h3 data-i18n="gen_h3"></h3>
+      <p data-i18n="gen_p1"></p>
+    </div>
+
+    <div class="wide">
+      <div style="overflow-x:auto;">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th style="width:24%;" data-i18n="gen_th1"></th>
+              <th style="width:44%;" data-i18n="gen_th2"></th>
+              <th style="width:32%;" data-i18n="gen_th3"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="gen_r1_1"></td>
+              <td data-i18n="gen_r1_2"></td>
+              <td data-i18n="gen_r1_3"></td>
+            </tr>
+            <tr>
+              <td data-i18n="gen_r2_1"></td>
+              <td data-i18n="gen_r2_2"></td>
+              <td data-i18n="gen_r2_3"></td>
+            </tr>
+            <tr>
+              <td data-i18n="gen_r3_1"></td>
+              <td data-i18n="gen_r3_2"></td>
+              <td data-i18n="gen_r3_3"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
   <!-- ==================== CHAPTER 4: GLOSSARY ==================== -->
@@ -1399,15 +1673,6 @@
     </div>
 
     <div class="wide">
-      <div class="glossary-banner">
-        <img src="dossier_assets/historical/vroom_pinasschip_1628.jpg" alt="Hendrick Cornelisz Vroom, Dutch pinasschip under sail (1628)" onclick="openLb('dossier_assets/historical/vroom_pinasschip_1628.jpg', 'Hendrick Cornelisz Vroom, Dutch Pinasschip Under Sail (1628)', 'Golden Age Dutch oil painting depicting a three-masted Dutch pinnace (pinasschip).', 'https://commons.wikimedia.org/wiki/File:Hendrik_Cornelisz._Vroom_-_Nederlands_pinasschip_onder_zeil_nabij_een_kasteel,_1628.jpg')">
-        <div>
-          <span class="gloss-dutch" data-i18n="gl_banner_k"></span>
-          <h3 data-i18n="gl_banner_h"></h3>
-          <p style="margin:0; font-size:14.5px; color:var(--ink-2);" data-i18n="gl_banner_p"></p>
-        </div>
-      </div>
-
       <div class="glossary-grid">
         <div class="gloss-card"><div class="gloss-term" data-i18n="g1_t"></div><span class="gloss-dutch" data-i18n="g1_d"></span><p data-i18n="g1_p"></p></div>
         <div class="gloss-card"><div class="gloss-term" data-i18n="g2_t"></div><span class="gloss-dutch" data-i18n="g2_d"></span><p data-i18n="g2_p"></p></div>
@@ -1505,7 +1770,8 @@
             <li><strong>NL-AsdSAA 5075/2226, sc.938–942 (28–29 Apr 1668):</strong> <em>Joffrouw Leonora</em> 8-owner charter, direct Curaçao route, free English pass, and Balthazar’s protest repudiating Peter’s 500 gl. claim. <a href="https://archief.amsterdam/inventarissen/scans/5075/95.2.52/start/930/limit/10/highlight/8" target="_blank" rel="noopener">Charter scan ↗</a> · <a href="https://archief.amsterdam/inventarissen/scans/5075/95.2.52/start/940/limit/10/highlight/2" target="_blank" rel="noopener">Protest scan ↗</a></li>
             <li><strong>NL-AsdSAA 5075/2227, sc.113–114 &amp; 211 (12 &amp; 25 May 1668):</strong> 8,470-guilder capitalization (1/8 = 1,058 gl. 15 st., incl. sailcloth &amp; linen). <a href="https://archief.amsterdam/inventarissen/scans/5075/95.2.53/start/110/limit/10/highlight/3" target="_blank" rel="noopener">Official scan ↗</a></li>
             <li><strong>Records of New Amsterdam, Vol. 6, pp. 124–125 (28 Apr 1668 O.S. = 8 May 1668 N.S.):</strong> Secretary Nicholas Bayard reporting to New York’s Mayor’s Court. <a href="https://archive.org/details/recordsofnewamst06newy/page/124/mode/2up" target="_blank" rel="noopener">Internet Archive scan ↗</a></li>
-            <li><strong>NL-HaNA 1.05.01.01 (OWIC) 15, sc.49 (June 1668):</strong> Capt. Roelof Arentse Versture takes formal WIC leave aboard <em>de Leonora</em>. <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.05.01.01/invnr/15/file/NL-HaNA_1.05.01.01_15_0049" target="_blank" rel="noopener">Official scan ↗</a></li>
+            <li><strong>NL-HaNA 1.05.01.01 (OWIC) 15, sc.48–49 (11 June 1668), sc.93 (3 Sept 1668), sc.103 (Oct 1668), sc.244 &amp; 253 (Aug 1669), &amp; OWIC 16, sc.518 (4 June 1674):</strong> <em>De Leonora</em>’s actual operators and WIC backing — Capt. Roelof Arentse Verschure taking WIC leave (<code>sc.49</code>); WIC director Ten Hove coordinating crew space (<code>sc.48</code>); Matthijs ten Broeck collecting pieces of eight for the ship’s co-owners (<code>sc.103</code>) and protesting Curaçao’s 12-gl. tax (<code>sc.253</code>); joint WIC/co-owner consignments (<code>sc.93</code>); and the Rotterdam/Maas Chamber’s ƒ 5,291:19 participatory capital stake in <em>de Leonora</em> (<code>OWIC 16 sc.518</code>). <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.05.01.01/invnr/15/file/NL-HaNA_1.05.01.01_15_0049" target="_blank" rel="noopener">sc.49 ↗</a> · <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.05.01.01/invnr/15/file/NL-HaNA_1.05.01.01_15_0103" target="_blank" rel="noopener">sc.103 ↗</a> · <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.05.01.01/invnr/15/file/NL-HaNA_1.05.01.01_15_0253" target="_blank" rel="noopener">sc.253 ↗</a> · <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.05.01.01/invnr/16/file/NL-HaNA_1.05.01.01_16_0518" target="_blank" rel="noopener">OWIC 16 sc.518 ↗</a></li>
+            <li><strong>NL-AsdSAA 5075/3107, sc.24 (15 Jan 1670) &amp; Ten Broeck’s broader slaving fleet (AMS 2224 sc.467, 2231 sc.1163, 3212 sc.365):</strong> Matthijs ten Broeck testifying as <em>Mede reeder</em> of <em>de Leonora</em> (1667 run), alongside his documented Guinea/Angola slave-ship partnerships (<em>De Harderinne</em>, <em>De Vergulde Star</em>, <em>De Prins van Oranje</em>). <a href="https://archief.amsterdam/inventarissen/scans/5075/134.1.11/start/20/limit/10/highlight/4" target="_blank" rel="noopener">AMS 3107 sc.24 ↗</a> · <a href="https://archief.amsterdam/inventarissen/scans/5075/95.2.50/start/460/limit/10/highlight/7" target="_blank" rel="noopener">AMS 2224 sc.467 ↗</a> · <a href="https://archief.amsterdam/inventarissen/scans/5075/95.2.58/start/1160/limit/10/highlight/3" target="_blank" rel="noopener">AMS 2231 sc.1163 ↗</a> · <a href="https://archief.amsterdam/inventarissen/scans/5075/140.1.27/start/360/limit/10/highlight/5" target="_blank" rel="noopener">AMS 3212 sc.365 ↗</a></li>
             <li><strong>NL-AsdSAA 5075/3226, sc.572 (25 Mar 1669, cert. 1676):</strong> Spanish Asiento ledger listing 126 Cabezas landed at Curaçao from <em>de la leonora</em>. <a href="https://archief.amsterdam/inventarissen/scans/5075/139.1.2/start/570/limit/10/highlight/2" target="_blank" rel="noopener">Official scan ↗</a></li>
             <li><strong>NL-AsdSAA 5075/2230, sc.92 (1 May 1669):</strong> Sale of pinnace <em>de Leonora</em> (formerly Capt. Cornelis Jacobs) to English skipper Edward Pottinger. <a href="https://archief.amsterdam/inventarissen/scans/5075/95.2.56/start/90/limit/10/highlight/2" target="_blank" rel="noopener">Official scan ↗</a></li>
             <li><strong>NL-AsdSAA 5075/3617, sc.409–410 (8 May 1669):</strong> Crew deposition for 4 Leiden heirs (<em>guinea</em> struck out for <em>Curasou</em>; Martinique death July 1668). <a href="https://archief.amsterdam/inventarissen/scans/5075/151.1.33/start/400/limit/10/highlight/9" target="_blank" rel="noopener">Official scan ↗</a></li>
@@ -1517,6 +1783,15 @@
           </ul>
         </div>
       </details>
+
+      <!-- CLOSING REFLECTION: WHY THIS MATTERS -->
+      <div class="why-box" id="why-it-matters">
+        <h3 data-i18n="why_h3"></h3>
+        <p data-i18n="why_p1"></p>
+        <p data-i18n="why_p2"></p>
+        <p data-i18n="why_p3"></p>
+        <p data-i18n="why_p4"></p>
+      </div>
 
       <!-- SCHOLARLY COLOPHON & CREDITS -->
       <div class="colophon">
